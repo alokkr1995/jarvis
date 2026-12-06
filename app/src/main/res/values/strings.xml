@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Tejas</string>
+    <string name="autosend_desc">Lets Tejas tap the Send button right after it opens WhatsApp, Claude or ChatGPT for you. It only works in those apps and only for a few seconds after you ask Tejas to send something.</string>
+</resources>
+<resources>
+    <string name="app_name">Tejas</string>
     <string name="autosend_desc">Lets Tejas tap WhatsApp\'s Send button right after it opens a chat for you. It only works on WhatsApp and only for a few seconds after you ask Tejas to send a message.</string>
 </resources>
