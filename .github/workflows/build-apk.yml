@@ -50,8 +50,7 @@ jobs:
           cp $m/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx app/src/main/assets/kws/decoder.onnx
           cp $m/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx app/src/main/assets/kws/joiner.onnx
           cp $m/tokens.txt app/src/main/assets/kws/tokens.txt
-          printf '\xe2\x96\x81JA R VI S @JARVIS\n' > app/src/main/assets/kws/keywords.txt
-          cat app/src/main/assets/kws/keywords.txt
+          cat app/src/main/assets/kws/keywords.txt   # wake word "Tejas" (committed in the repo)
           ls -la app/libs app/src/main/assets/kws
 
       - name: Build APK
