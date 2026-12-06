@@ -12,8 +12,8 @@ import java.io.File
 import java.util.Locale
 
 /**
- * Jarvis's voice: ElevenLabs if a key is set, otherwise Google's free Hindi voice on the phone
- * (a male voice by default; can be changed in Settings → Jarvis voice).
+ * Tejas's voice: ElevenLabs if a key is set, otherwise Google's free Hindi voice on the phone
+ * (a male voice by default; can be changed in Settings → Tejas voice).
  */
 class Voice(private val context: Context) {
     companion object {
