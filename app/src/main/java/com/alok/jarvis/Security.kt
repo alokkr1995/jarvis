@@ -123,8 +123,8 @@ class SecurePrefs private constructor(context: Context) {
 }
 
 /**
- * App lock: fingerprint / face / PIN required to open Jarvis.
- * Locks again 30 seconds after Jarvis leaves the screen, and always after a restart.
+ * App lock: fingerprint / face / PIN required to open Tejas.
+ * Locks again 30 seconds after Tejas leaves the screen, and always after a restart.
  */
 object AppLock {
     private const val RELOCK_MS = 30_000L
@@ -154,7 +154,7 @@ object AppLock {
         if (!hasScreenLock(a)) {
             AlertDialog.Builder(a)
                 .setTitle("Screen lock needed")
-                .setMessage("Jarvis can read and send messages, so it only opens on a phone protected by a fingerprint, face or PIN.\n\nSet a screen lock, then open Jarvis again.")
+                .setMessage("Tejas can read and send messages, so it only opens on a phone protected by a fingerprint, face or PIN.\n\nSet a screen lock, then open Tejas again.")
                 .setCancelable(false)
                 .setPositiveButton("OPEN SETTINGS") { _, _ ->
                     a.startActivity(Intent(AndroidSettings.ACTION_SECURITY_SETTINGS)); a.finishAffinity()
@@ -165,7 +165,7 @@ object AppLock {
         }
         prompting = true
         val b = BiometricPrompt.Builder(a)
-            .setTitle("Unlock Jarvis")
+            .setTitle("Unlock Tejas")
             .setSubtitle("Fingerprint, face or phone PIN")
         if (Build.VERSION.SDK_INT >= 30) {
             b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
@@ -187,7 +187,7 @@ object AppLock {
     fun phoneLocked(c: Context) = c.getSystemService(KeyguardManager::class.java).isDeviceLocked
 }
 
-/** Every Jarvis screen: no screenshots / screen recording / recent-apps preview, and behind the app lock. */
+/** Every Tejas screen: no screenshots / screen recording / recent-apps preview, and behind the app lock. */
 abstract class SecureActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
