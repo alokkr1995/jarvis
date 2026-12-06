@@ -97,7 +97,7 @@ class SettingsActivity : SecureActivity() {
         val ele = field(keys, "ELEVENLABS KEY  [voice · optional]", s.elevenKey, secret = true)
 
         // ---- Phone control ----
-        val ctrl = section("PHONE CONTROL", "Lets Jarvis open apps, call and message for you")
+        val ctrl = section("PHONE CONTROL", "Lets Tejas open apps, call and message for you")
         fun ctrlButton(title: String, ok: () -> Boolean, open: () -> Unit) {
             val b = mono("", 12f, Ui.TEXT, bold = true).apply {
                 setPadding(dp(4f), dp(14f), dp(4f), dp(14f))
@@ -111,17 +111,17 @@ class SettingsActivity : SecureActivity() {
             { AndroidSettings.canDrawOverlays(this) }) {
             startActivity(Intent(AndroidSettings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:$packageName")))
         }
-        ctrlButton("WhatsApp auto-send (Accessibility → Jarvis)",
+        ctrlButton("WhatsApp auto-send (Accessibility → Tejas)",
             { AutoSend.isEnabled(this) }) {
-            Toast.makeText(this, "Installed apps → Jarvis WhatsApp auto-send → On", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Installed apps → Tejas WhatsApp auto-send → On", Toast.LENGTH_LONG).show()
             startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS))
         }
-        ctrl.addView(mono("If Samsung says \"Restricted setting\": App info → Jarvis → ⋮ (top right) → Allow restricted settings, then try again.", 10f, Ui.MUTED).apply {
+        ctrl.addView(mono("If Samsung says \"Restricted setting\": App info → Tejas → ⋮ (top right) → Allow restricted settings, then try again.", 10f, Ui.MUTED).apply {
             setLineSpacing(0f, 1.25f); setPadding(dp(4f), dp(4f), dp(4f), 0)
         })
 
         // ---- Phone voice picker ----
-        val pv = section("JARVIS VOICE", "Free Google Hindi voice · tap to hear the next one")
+        val pv = section("TEJAS VOICE", "Free Google Hindi voice · tap to hear the next one")
         val voiceBtn = mono("Loading voices…", 12f, Ui.TEXT, bold = true).apply { setPadding(dp(4f), dp(14f), dp(4f), dp(14f)) }
         pv.addView(voiceBtn)
         tts = TextToSpeech(this, TextToSpeech.OnInitListener { st ->
@@ -137,21 +137,21 @@ class SettingsActivity : SecureActivity() {
                 idx = (idx + 1) % list.size
                 s.ttsVoice = list[idx].name; show()
                 t.setVoice(list[idx]); t.setPitch(0.92f)
-                t.speak("नमस्ते सर, मैं जार्विस हूँ। बताइए, क्या करना है?", TextToSpeech.QUEUE_FLUSH, null, "test")
+                t.speak("नमस्ते सर, मैं तेजस हूँ। बताइए, क्या करना है?", TextToSpeech.QUEUE_FLUSH, null, "test")
             }
         }, Voice.GOOGLE_TTS)
 
-        val voice = section("VOICE + LANGUAGE", "ElevenLabs is optional — without it Jarvis uses the Google voice above")
+        val voice = section("VOICE + LANGUAGE", "ElevenLabs is optional — without it Tejas uses the Google voice above")
         val voiceId = field(voice, "ELEVENLABS VOICE ID", s.voiceId)
         val lang = field(voice, "SPEECH LANGUAGE  [hi-IN or en-IN]", s.language)
-        val sens = field(voice, "\"JARVIS\" WAKE SENSITIVITY  [0.0 – 1.0 · higher wakes more easily]", s.sensitivity.toString())
+        val sens = field(voice, "\"TEJAS\" WAKE SENSITIVITY  [0.0 – 1.0 · higher wakes more easily]", s.sensitivity.toString())
 
         val brain = section("BRAIN", "Models and personality")
         val gmm = field(brain, "GEMINI MODEL", s.geminiModel)
         val cm = field(brain, "CLAUDE MODEL", s.claudeModel)
         val gm = field(brain, "GPT MODEL", s.gptModel)
         val pers = field(brain, "PERSONALITY", s.personality, multi = true)
-        val rules = field(brain, "CUSTOM RULES  [Jarvis can add these by voice too]", s.customRules, multi = true)
+        val rules = field(brain, "CUSTOM RULES  [Tejas can add these by voice too]", s.customRules, multi = true)
 
         col.addView(mono("SAVE CONFIGURATION", 13f, Ui.BG, bold = true).apply {
             gravity = Gravity.CENTER; letterSpacing = 0.12f
@@ -164,12 +164,12 @@ class SettingsActivity : SecureActivity() {
                 s.sensitivity = sens.text.toString().toFloatOrNull() ?: 0.5f
                 s.claudeModel = cm.text.toString(); s.gptModel = gm.text.toString()
                 s.personality = pers.text.toString(); s.customRules = rules.text.toString()
-                Toast.makeText(this@SettingsActivity, "Saved. Restart Jarvis to apply changes.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@SettingsActivity, "Saved. Restart Tejas to apply changes.", Toast.LENGTH_LONG).show()
                 finish()
             }
         }, LinearLayout.LayoutParams(MATCH_PARENT, dp(52f)).apply { topMargin = dp(28f) })
 
-        col.addView(mono("BATTERY: SET JARVIS TO UNRESTRICTED", 11f, Ui.CYAN, bold = true).apply {
+        col.addView(mono("BATTERY: SET TEJAS TO UNRESTRICTED", 11f, Ui.CYAN, bold = true).apply {
             gravity = Gravity.CENTER; letterSpacing = 0.08f
             background = Ui.HudPanel(this@SettingsActivity, Ui.PANEL, Ui.LINE, Ui.CYAN, 8f)
             setOnClickListener { startActivity(Intent(AndroidSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
@@ -182,21 +182,21 @@ class SettingsActivity : SecureActivity() {
         }, LinearLayout.LayoutParams(MATCH_PARENT, dp(48f)).apply { topMargin = dp(12f) })
 
         // ---- Security ----
-        val sec = section("SECURITY", "How Jarvis protects your phone and data")
+        val sec = section("SECURITY", "How Tejas protects your phone and data")
         sec.addView(mono(
-            "✓ Fingerprint / face / PIN needed to open Jarvis (re-locks 30 s after you leave)\n" +
+            "✓ Fingerprint / face / PIN needed to open Tejas (re-locks 30 s after you leave)\n" +
             "✓ Keys, notes and to-dos encrypted with a hardware key that never leaves the phone\n" +
-            "✓ No screenshots or screen recording of Jarvis; hidden in the recent-apps view\n" +
+            "✓ No screenshots or screen recording of Tejas; hidden in the recent-apps view\n" +
             "✓ While the phone is locked, voice can't call, message, open apps or read your notes\n" +
             "✓ Reminder text hidden on the lock screen\n" +
-            "✓ Wake word runs offline — audio is only sent out after you say \"Jarvis\"\n" +
-            "✓ HTTPS only · no backups · updates must be signed with Jarvis's own key",
+            "✓ Wake word runs offline — audio is only sent out after you say \"Tejas\"\n" +
+            "✓ HTTPS only · no backups · updates must be signed with Tejas's own key",
             10f, Ui.MUTED).apply { setLineSpacing(0f, 1.4f); setPadding(dp(4f), dp(10f), dp(4f), dp(6f)) })
-        sec.addView(mono("LOCK JARVIS NOW", 12f, Ui.TEXT, bold = true).apply {
+        sec.addView(mono("LOCK TEJAS NOW", 12f, Ui.TEXT, bold = true).apply {
             setPadding(dp(4f), dp(14f), dp(4f), dp(8f))
             setOnClickListener { AppLock.lockNow(); finishAffinity() }
         })
-        sec.addView(mono("ERASE ALL JARVIS DATA", 12f, Ui.RED, bold = true).apply {
+        sec.addView(mono("ERASE ALL TEJAS DATA", 12f, Ui.RED, bold = true).apply {
             setPadding(dp(4f), dp(8f), dp(4f), dp(14f))
             setOnClickListener {
                 android.app.AlertDialog.Builder(this@SettingsActivity)
