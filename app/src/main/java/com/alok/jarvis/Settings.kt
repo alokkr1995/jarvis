@@ -62,12 +62,13 @@ class Settings(context: Context) {
         get() = p.getFloat("sensitivity", 0.5f)
         set(v) = p.putFloat("sensitivity", v.coerceIn(0f, 1f))
 
-    /** Jarvis का स्वभाव — आप जो चाहें लिखें, system prompt में जुड़ जाएगा */
+    /** Tejas का स्वभाव — आप जो चाहें लिखें, system prompt में जुड़ जाएगा */
     var personality: String
         get() {
             val v = if (p.has("personality")) p.getString("personality", "") else null
             // Old default asked for Roman-script Hinglish (sounds bad when spoken) → use the new default
-            return if (v == null || v.isBlank() || v.contains("never Devanagari")) DEFAULT_PERSONALITY else v
+            return if (v == null || v.isBlank() || v.contains("never Devanagari")) DEFAULT_PERSONALITY
+            else v.replace("You are Jarvis", "You are Tejas")   // renamed Jarvis → Tejas
         }
         set(v) = p.putString("personality", v)
 
@@ -78,7 +79,7 @@ class Settings(context: Context) {
 
     companion object {
         const val DEFAULT_PERSONALITY =
-            "You are Jarvis, Alok's personal AI assistant. Alok is an Associate Creative Producer at TVF. " +
+            "You are Tejas, Alok's personal AI assistant. Alok is an Associate Creative Producer at TVF. " +
             "Speak like a calm, witty, highly capable butler-assistant. Address him as 'Sir' now and then. " +
             "Alok speaks Hindi or Hinglish. Reply in natural, clean, conversational Hindi written in Devanagari script " +
             "(the way a polite educated Delhi/Mumbai person talks; common English words like meeting, phone, message, " +
