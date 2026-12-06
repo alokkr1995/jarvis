@@ -29,7 +29,7 @@ class Phone(private val context: Context) {
 
     /** Background app-launch needs "Display over other apps"; warn the brain if it is missing. */
     private fun bgNote() = if (!AndroidSettings.canDrawOverlays(context))
-        " (If nothing opened, Alok must enable Settings → 'Allow app control' in Jarvis.)" else ""
+        " (If nothing opened, Alok must enable Settings → 'Allow app control' in Tejas.)" else ""
 
     // ---------- Contacts ----------
     data class Contact(val name: String, val number: String)
@@ -75,7 +75,7 @@ class Phone(private val context: Context) {
     /** Returns either a single contact or an explanation for the brain. */
     private fun resolve(who: String): Pair<Contact?, String?> {
         if (!has(Manifest.permission.READ_CONTACTS) && who.count { it.isDigit() } < 6)
-            return null to "Contacts permission is off. Ask Alok to open Jarvis once and allow Contacts."
+            return null to "Contacts permission is off. Ask Alok to open Tejas once and allow Contacts."
         val list = findContacts(who)
         return when {
             list.isEmpty() -> null to "No contact found for '$who'. Ask Alok for the exact saved name or the number."
@@ -110,7 +110,7 @@ class Phone(private val context: Context) {
 
     fun sms(who: String, message: String): String {
         val (c, err) = resolve(who); if (c == null) return err!!
-        if (!has(Manifest.permission.SEND_SMS)) return "SMS permission is off. Ask Alok to allow SMS for Jarvis."
+        if (!has(Manifest.permission.SEND_SMS)) return "SMS permission is off. Ask Alok to allow SMS for Tejas."
         return try {
             @Suppress("DEPRECATION")
             val sm = context.getSystemService(SmsManager::class.java) ?: SmsManager.getDefault()
@@ -131,13 +131,13 @@ class Phone(private val context: Context) {
         if (e != null) return "Failed to open WhatsApp: $e"
         return if (auto) "WhatsApp message to ${c.name} is being sent automatically."
         else "Opened WhatsApp chat with ${c.name} with the message typed. Auto-send is off, so Alok needs to tap send " +
-            "(he can turn on auto-send in Jarvis Settings)." + bgNote()
+            "(he can turn on auto-send in Tejas Settings)." + bgNote()
     }
 
     fun alarm(hour: Int, minute: Int, label: String): String =
         launch(Intent(AlarmClock.ACTION_SET_ALARM)
             .putExtra(AlarmClock.EXTRA_HOUR, hour).putExtra(AlarmClock.EXTRA_MINUTES, minute)
-            .putExtra(AlarmClock.EXTRA_MESSAGE, label.ifBlank { "Jarvis" })
+            .putExtra(AlarmClock.EXTRA_MESSAGE, label.ifBlank { "Tejas" })
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true))
             ?.let { "Failed: $it" } ?: "Alarm set for %02d:%02d".format(hour, minute)
 
@@ -160,8 +160,8 @@ class Phone(private val context: Context) {
 }
 
 /**
- * Optional accessibility helper: taps WhatsApp's Send button right after Jarvis opens a chat.
- * Only acts for ~15 seconds after Jarvis asks it to — it never reads or touches anything else.
+ * Optional accessibility helper: taps WhatsApp's Send button right after Tejas opens a chat.
+ * Only acts for ~15 seconds after Tejas asks it to — it never reads or touches anything else.
  */
 class AutoSend : AccessibilityService() {
     companion object {
