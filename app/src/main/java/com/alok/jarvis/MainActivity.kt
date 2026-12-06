@@ -49,7 +49,7 @@ class MainActivity : SecureActivity() {
 
         // ---- Top bar: name · update · power · settings ----
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        top.addView(label("JARVIS", 15f, Ui.TEXT).apply { typeface = Ui.LIGHT; letterSpacing = 0.45f },
+        top.addView(label("TEJAS", 15f, Ui.TEXT).apply { typeface = Ui.LIGHT; letterSpacing = 0.45f },
             LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         updateBtn = label("Update", 12f, Ui.TEXT).apply {
             typeface = Ui.MEDIUM; gravity = Gravity.CENTER
@@ -70,7 +70,7 @@ class MainActivity : SecureActivity() {
         root.addView(top)
 
         // ---- Orb + status ----
-        orb = OrbView(this).apply { onCore = { onCoreTap() }; contentDescription = "Talk to Jarvis" }
+        orb = OrbView(this).apply { onCore = { onCoreTap() }; contentDescription = "Talk to Tejas" }
         root.addView(orb, LinearLayout.LayoutParams(MATCH_PARENT, dp(240f)).apply { topMargin = dp(12f) })
         status = label("", 13f, Ui.MUTED).apply { gravity = Gravity.CENTER }
         root.addView(status, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(16f) })
@@ -88,7 +88,7 @@ class MainActivity : SecureActivity() {
             setPadding(dp(18f), dp(4f), dp(6f), dp(4f))
         }
         val input = EditText(this).apply {
-            hint = "Ask Jarvis…"; setHintTextColor(Ui.MUTED); setTextColor(Ui.TEXT); textSize = 15f
+            hint = "Ask Tejas…"; setHintTextColor(Ui.MUTED); setTextColor(Ui.TEXT); textSize = 15f
             typeface = Ui.REGULAR; background = null
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             imeOptions = EditorInfo.IME_ACTION_SEND
@@ -100,7 +100,7 @@ class MainActivity : SecureActivity() {
             val t = input.text.toString().trim()
             if (t.isEmpty()) return
             val svc = JarvisService.instance
-            if (svc == null) { toast("Turn Jarvis on first (top right)"); return }
+            if (svc == null) { toast("Turn Tejas on first (top right)"); return }
             svc.askTyped(t); input.setText("")
         }
         send.setOnClickListener { doSend() }
@@ -142,12 +142,12 @@ class MainActivity : SecureActivity() {
     private fun render(s: String) {
         orb.state = s
         status.text = when (s) {
-            "idle" -> "Say \"Jarvis\" or tap the orb"
+            "idle" -> "Say \"Tejas\" or tap the orb"
             "listening" -> "Listening…"
             "thinking" -> "Thinking…"
             "speaking" -> "Speaking…"
             "error" -> "Something's wrong — check Settings"
-            else -> "Jarvis is off"
+            else -> "Tejas is off"
         }
         status.setTextColor(if (s == "error") Ui.RED else Ui.MUTED)
         val on = JarvisService.instance != null
