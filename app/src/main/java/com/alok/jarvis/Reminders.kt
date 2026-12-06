@@ -32,7 +32,7 @@ object Reminders {
     fun ensureChannel(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Jarvis reminders", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel(CHANNEL, "Tejas reminders", NotificationManager.IMPORTANCE_HIGH)
         )
     }
 }
@@ -43,17 +43,17 @@ class ReminderReceiver : BroadcastReceiver() {
         Reminders.ensureChannel(context)
         val n = Notification.Builder(context, Reminders.CHANNEL)
             .setSmallIcon(android.R.drawable.ic_popup_reminder)
-            .setContentTitle("Jarvis reminder")
+            .setContentTitle("Tejas reminder")
             .setContentText(text)
             .setAutoCancel(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)   // text hidden on the lock screen
             .setPublicVersion(Notification.Builder(context, Reminders.CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_popup_reminder)
-                .setContentTitle("Jarvis reminder").build())
+                .setContentTitle("Tejas reminder").build())
             .build()
         context.getSystemService(NotificationManager::class.java)
             .notify(text.hashCode(), n)
-        // Service चल रही हो तो Jarvis बोलकर भी याद दिलाएगा
+        // Service चल रही हो तो Tejas बोलकर भी याद दिलाएगा
         // When the phone is locked the text isn't read out loud (someone else may be nearby)
         JarvisService.instance?.speakReminder(if (AppLock.phoneLocked(context)) null else text)
     }
