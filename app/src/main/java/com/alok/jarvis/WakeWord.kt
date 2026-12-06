@@ -12,7 +12,7 @@ import com.k2fsa.sherpa.onnx.OnlineModelConfig
 import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig
 
 /**
- * Free, offline wake word "Jarvis" (sherpa-onnx keyword spotter, runs fully on the phone,
+ * Free, offline wake word "Tejas" (sherpa-onnx keyword spotter, runs fully on the phone,
  * no account or key; audio never leaves the device).
  */
 class WakeWord(context: Context, sensitivity: Float, private val onWake: () -> Unit) {
@@ -31,9 +31,9 @@ class WakeWord(context: Context, sensitivity: Float, private val onWake: () -> U
                 modelType = "zipformer2",
             ),
             keywordsFile = "kws/keywords.txt",
-            keywordsScore = 2.0f,
-            // sensitivity 0.5 → threshold 0.20 ; higher sensitivity = lower threshold
-            keywordsThreshold = (0.45f - 0.5f * sensitivity).coerceIn(0.05f, 0.40f),
+            keywordsScore = 3.0f,
+            // sensitivity 0.5 → threshold 0.08 ; higher sensitivity = lower threshold
+            keywordsThreshold = (0.33f - 0.5f * sensitivity).coerceIn(0.03f, 0.30f),
         )
     )
 
