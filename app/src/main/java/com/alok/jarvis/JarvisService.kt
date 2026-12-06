@@ -20,7 +20,7 @@ import android.speech.SpeechRecognizer
 
 /**
  * हमेशा चलने वाली service:
- * "Jarvis" सुनो → beep → आपकी बात सुनो → Claude → जवाब बोलो → follow-up सुनो → वापस wake word।
+ * "Tejas" सुनो → beep → आपकी बात सुनो → Claude → जवाब बोलो → follow-up सुनो → वापस wake word।
  */
 class JarvisService : Service() {
 
@@ -67,12 +67,12 @@ class JarvisService : Service() {
 
     private fun startAsForeground() {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Jarvis online", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Tejas online", NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("Jarvis is online")
-            .setContentText("Say \"Jarvis\" anytime")
+            .setContentTitle("Tejas is online")
+            .setContentText("Say \"Tejas\" anytime")
             .setContentIntent(open)
             .setOngoing(true)
             .build()
@@ -92,7 +92,7 @@ class JarvisService : Service() {
             }
             wake?.start()
             setState("idle")
-            log("Listening for \"Jarvis\"")
+            log("Listening for \"Tejas\"")
         } catch (e: Exception) {
             log("Wake word unavailable (${e.message}) — tap the orb to talk")
             setState("idle")
@@ -156,7 +156,7 @@ class JarvisService : Service() {
                 log("Error: ${e.message}"); "सर, अभी इंटरनेट से जुड़ने में दिक्कत आ रही है।"
             }
             main.post {
-                log("Jarvis: $reply")
+                log("Tejas: $reply")
                 chat(false, reply)
                 setState("speaking")
                 voice.speak(reply) { listen() }   // जवाब के बाद follow-up सुनो
@@ -170,7 +170,7 @@ class JarvisService : Service() {
         main.postDelayed({ startWakeWord() }, 300)
     }
 
-    /** Orb पर tap = "Jarvis" बोलने जैसा */
+    /** Orb पर tap = "Tejas" बोलने जैसा */
     fun manualWake() = onWake()
 
     /** Typed message (app screen से test करने के लिए) */
