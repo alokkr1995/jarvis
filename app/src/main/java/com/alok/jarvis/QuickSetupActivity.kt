@@ -15,7 +15,7 @@ import android.widget.Toast
 
 /**
  * One-tap setup: opens the key page, user taps Copy, comes back —
- * Jarvis reads the clipboard and saves the key automatically.
+ * Tejas reads the clipboard and saves the key automatically.
  */
 class QuickSetupActivity : SecureActivity() {
     private lateinit var s: Settings
@@ -59,11 +59,11 @@ class QuickSetupActivity : SecureActivity() {
         gemStatus = mono("", 11f, Ui.MUTED, bold = true).apply { setPadding(0, dp(8f), 0, dp(22f)) }
         col.addView(gemStatus)
 
-        col.addView(mono("Wake word \"Jarvis\" is built in — nothing else to set up.", 10f, Ui.MUTED).apply {
+        col.addView(mono("Wake word \"Tejas\" is built in — nothing else to set up.", 10f, Ui.MUTED).apply {
             setPadding(0, 0, 0, dp(18f)); setLineSpacing(0f, 1.25f)
         })
 
-        col.addView(mono("DONE — START JARVIS", 13f, Ui.BG, bold = true).apply {
+        col.addView(mono("DONE — START TEJAS", 13f, Ui.BG, bold = true).apply {
             gravity = Gravity.CENTER; letterSpacing = 0.12f
             background = Ui.HudPanel(this@QuickSetupActivity, Ui.CYAN, Ui.CYAN, Ui.TEXT, 10f)
             setOnClickListener {
