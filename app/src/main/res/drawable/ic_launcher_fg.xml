@@ -1,4 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- soft halo -->
+    <path android:pathData="M54,54m-31,0a31,31 0,1 1,62 0a31,31 0,1 1,-62 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="54" android:gradientRadius="31">
+                <item android:offset="0.55" android:color="#55FF8A3D" />
+                <item android:offset="1" android:color="#00FF6A2B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- glowing core -->
+    <path android:pathData="M54,54m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="50" android:centerY="49" android:gradientRadius="24">
+                <item android:offset="0" android:color="#FFFFF6E0" />
+                <item android:offset="0.45" android:color="#FFFFC15A" />
+                <item android:offset="1" android:color="#FFFF6A2B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- orbit ring (open arc) -->
+    <path android:pathData="M30.2,46.5 A25,25 0 1,1 38.5,73.6"
+        android:strokeWidth="2.6" android:strokeLineCap="round" android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="30" android:startY="30" android:endX="78" android:endY="78">
+                <item android:offset="0" android:color="#FFFFD27A" />
+                <item android:offset="1" android:color="#FFFF6A2B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- spark at the end of the orbit -->
+    <path android:fillColor="#FFFFE7B0" android:pathData="M30.2,46.5m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" />
+    <!-- the T -->
+    <path android:fillColor="#FF140A03"
+        android:pathData="M44,44.5 h20 a1.6,1.6 0 0 1 1.6,1.6 v1.8 a1.6,1.6 0 0 1 -1.6,1.6 h-7.6 v14.2 a1.6,1.6 0 0 1 -1.6,1.6 h-1.6 a1.6,1.6 0 0 1 -1.6,-1.6 v-14.2 h-7.6 a1.6,1.6 0 0 1 -1.6,-1.6 v-1.8 a1.6,1.6 0 0 1 1.6,-1.6 z" />
+</vector>
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
     <path android:pathData="M85.92,56.23 A32,32 0 0,1 83.23,67.02" android:strokeColor="#B300E5FF" android:strokeWidth="3" android:fillColor="#00000000"/>
     <path android:pathData="M80.53,71.89 A32,32 0 0,1 72.81,79.89" android:strokeColor="#B300E5FF" android:strokeWidth="3" android:fillColor="#00000000"/>
