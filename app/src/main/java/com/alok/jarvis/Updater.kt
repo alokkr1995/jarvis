@@ -66,7 +66,7 @@ object Updater {
 
     private fun download(a: Activity, url: String, build: Long) {
         if (!a.packageManager.canRequestPackageInstalls()) {
-            Toast.makeText(a, "Allow Jarvis to install updates, then tap UPDATE again", Toast.LENGTH_LONG).show()
+            Toast.makeText(a, "Allow Tejas to install updates, then tap UPDATE again", Toast.LENGTH_LONG).show()
             a.startActivity(Intent(AndroidSettings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}")))
             return
         }
@@ -93,7 +93,7 @@ object Updater {
                 // Security: only install if it is signed with the same key as this app
                 if (!UpdateCheck.sameSigner(a, f)) {
                     f.delete()
-                    main.post { Toast.makeText(a, "Update blocked: file is not signed by Jarvis", Toast.LENGTH_LONG).show() }
+                    main.post { Toast.makeText(a, "Update blocked: file is not signed by Tejas", Toast.LENGTH_LONG).show() }
                     return@Thread
                 }
                 val uri = FileProvider.getUriForFile(a, "com.alok.jarvis.files", f)
